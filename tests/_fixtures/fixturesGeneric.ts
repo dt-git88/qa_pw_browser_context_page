@@ -1,6 +1,7 @@
 import { test as base } from '@playwright/test';
 import { Logger } from '../../src/common/logger/Logger';
 import { generateNewUserData } from '../../src/common/testData/generateNewUserData';
+import { generateNewPassword } from '../../src/common/testData/generateNewPassword';
 
 export const test = base.extend<
   {
@@ -9,6 +10,7 @@ export const test = base.extend<
     user;
     user1;
     user2;
+    newPassword;
     infoTestLog;
   },
   {
@@ -23,6 +25,8 @@ export const test = base.extend<
     const page2 = await context.newPage();
 
     await use(page2);
+
+    await context.close();
   },
   user: async ({ logger }, use) => {
     const user = generateNewUserData(logger);
@@ -36,6 +40,11 @@ export const test = base.extend<
     const user2 = generateNewUserData(logger);
 
     await use(user2);
+  },
+  newPassword: async ({ logger }, use) => {
+    const newPassword = generateNewPassword(logger);
+
+    await use(newPassword);
   },
   logger: [
     async ({}, use) => {
